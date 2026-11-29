@@ -1,0 +1,69 @@
+Seguridad
+Hurto a personas · Policía Nacional
+Datos Abiertos Colombia
+Tiempo: Sí
+Tamaño: Según el año (verificar)
+Dificultad sugerida: Media
+Nombre, fuente y contexto
+Registros de hurto a personas del Grupo de Información de Criminalidad (GICRI-DIJIN), extraídos del sistema SIEDCO, con municipio, fecha del hecho, arma o medio, género, grupo de edad y cantidad. Hay un conjunto por año en el portal; la Policía publica los años recientes en su sitio, ahora en un único archivo a nivel de registro.
+
+datos.gov.co: Hurto a personas 2017 · cwdd-8tiq ↗️
+Policía Nacional: estadística delictiva (años recientes) ↗️
+Problema de decisión
+Cómo distribuir patrullaje y recursos de seguridad entre municipios y temporadas.
+
+Aprendizaje supervisado
+Target: Conteo mensual de hurtos por municipio (o medio empleado en el hecho)
+Tipo de problema: Regresión de conteo (alternativa: clasificación multiclase)
+
+Algoritmos recomendados:
+
+Regresión de Poisson
+Gradient Boosting
+Normaliza por población (tasa por 100 mil habitantes) con una tabla de población DANE.
+
+Aprendizaje no supervisado
+Caso de uso: Perfiles delictivos de municipios y picos atípicos.
+
+Técnica sugerida: K-Means sobre tasa, distribución de medios, edad y género y estacionalidad; Isolation Forest para picos.
+
+Son delitos denunciados, no todos los ocurridos: discute el subregistro y el riesgo de reforzar sesgos al usar el modelo para asignar vigilancia.
+
+Diseño del dashboard (BI y DAX)
+Tres KPIs clave
+
+Total de hurtos y variación anual
+Tasa por 100 mil habitantes
+% de hurtos con arma
+Medidas DAX de ejemplo · ajusta nombres de tabla y columna a tu modelo
+Copiar
+Hurtos = SUM ( Hurto[CANTIDAD] )
+
+Hurtos AA = CALCULATE ( [Hurtos], SAMEPERIODLASTYEAR ( Calendario[Date] ) )
+
+Var % AA = DIVIDE ( [Hurtos] - [Hurtos AA], [Hurtos AA] )
+
+Tasa x 100k = DIVIDE ( [Hurtos], SUM ( Poblacion[Habitantes] ) ) * 100000
+
+% con arma =
+DIVIDE (
+    CALCULATE ( [Hurtos], Hurto[ARMAS_MEDIOS] IN { "ARMA DE FUEGO", "ARMA BLANCA / CORTOPUNZANTE" } ),
+    [Hurtos]
+)
+Visualizaciones recomendadas para un comité directivo
+
+Mapa coroplético por municipio o departamento
+Línea mensual con estacionalidad
+Treemap por departamento
+Barras por medio empleado
+Matriz día de la semana × mes
+Antes de empezar
+Las cifras son preliminares y quedan sujetas a variación; cita siempre la fecha de extracción.
+Verifica las etiquetas exactas de arma o medio y de las demás columnas antes de usar el DAX.
+Para tasas necesitas una tabla de población externa (DANE).
+Bike Sharing (Capital Bikeshare)
+Movilidad · Kaggle
+Descargar catálogo (CSV) ↓
+04 / PRÁCTICA
+Lista de verificación del equipo
+Registra tu dataset y marca cada fase al terminarla. Las marcas se guardan en tu navegador cuando este lo permite.

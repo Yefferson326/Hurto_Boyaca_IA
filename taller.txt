@@ -1,0 +1,229 @@
+Elige tu dataset,
+decide con datos.
+Siete conjuntos de datos reales de Kaggle y del portal de Datos Abiertos Colombia. Cada ficha propone un problema de decisión, un enfoque supervisado y no supervisado. Diseño de un dashboard con KPIs y medidas DAX.
+
+Asignatura
+Ciencia de datos y aprendizaje automático para la toma de decisiones
+
+Ver el catálogo ↓
+Ir a la lista del equipo ↗️
+Modo proyección
+FICHA DE DATASET
+problema_de_decision
+NEGOCIO / POLÍTICA PÚBLICA
+target
+SUPERVISADO
+clusters
+NO SUPERVISADO
+KPIs · DAX · DASHBOARD
+
+01 TALLER
+02 CRITERIOS Y CATÁLOGO
+03 PRÁCTICA Y VERIFICACIÓN
+01 / TALLER
+Estrategia e implementación de Machine Learning
+Cada equipo desarrolla una solución aplicando aprendizaje de máquina supervisado y no supervisado a partir de un conjunto de datos real, para extraer valor en la toma de decisiones de una organización, un negocio o una política pública.
+
+ENUNCIADO PARA EL EQUIPO
+Selecciona uno de los datasets del catálogo, define la estrategia de aprendizaje, justifica las técnicas, diseña el pipeline, implementa los modelos, interpreta las métricas y presenta los hallazgos en un dashboard interactivo.
+
+7
+datasets para elegir
+7
+fases del taller
+3
+entregables
+Entregables
+Entregable	Contenido	Valor
+Informe técnico de 8:30 a.m. a 11:00 a.m.	Justificación de las técnicas, diagrama del pipeline, análisis de métricas y conclusiones para el negocio o la política pública.	30 %
+Repositorio de código	Scripts documentando el código.	10 %
+Socialización de 11:00 a.m. a 1:00 p.m cada equipo tendra entre 15 y 20 minutos.	Presentación de la solución: funcionamiento del dashboard argumentando las decisiones técnicas.	60 %
+02 / SELECCIÓN
+Cómo elegir el dataset
+Todos los datasets permiten aprendizaje supervisado y no supervisado. Elige el que combine un problema que te interese con un nivel de dificultad que tu equipo pueda llevar a un dashboard.
+
+Criterios que cumple cada dataset
+Versatilidad analítica
+Admite clasificación o regresión y también clustering, reducción de dimensionalidad o detección de anomalías.
+
+Riqueza para BI
+Mezcla variables categóricas y numéricas. Cuando existe una dimensión temporal, permite medidas de inteligencia de tiempo en DAX; cuando no existe, la ficha lo advierte y propone un eje alternativo.
+
+Diversidad sectorial
+Comercio, finanzas, salud, medio ambiente, educación, seguridad y movilidad.
+
+Comparación rápida
+Dataset	Sector	Fuente	Tamaño	Problema supervisado	Dimensión temporal	Dificultad sugerida
+Olist · Brazilian E-Commerce	Comercio	Kaggle	~100 mil pedidos, varias tablas	Clasificación (insatisfacción) o regresión (días de entrega)	Sí (2016–2018)	Alta
+Credit Card Customers (BankChurners)	Finanzas	Kaggle	10.127 clientes × 21 columnas	Clasificación desbalanceada (abandono)	Limitada	Media
+Casos positivos de COVID-19 en Colombia	Salud	Datos Abiertos Colombia	Varios millones de registros (verificar al descargar)	Clasificación (desenlace)	Sí	Alta
+Jena Weather Station (Max Planck)	Medio ambiente	Kaggle	Cientos de miles de registros	Regresión (pronóstico)	Sí (cada 10 min)	Media
+Saber 11 · Resultados ICFES	Educación	Datos Abiertos Colombia	Cientos de miles de estudiantes por período (verificar)	Regresión o clasificación (desempeño)	Por período	Media
+Hurto a personas · Policía Nacional	Seguridad	Datos Abiertos Colombia	Según el año (verificar)	Regresión de conteo o clasificación (medio empleado)	Sí	Media
+Bike Sharing (Capital Bikeshare)	Movilidad	Kaggle	17.379 filas horarias (hour.csv)	Regresión (demanda)	Sí (horaria, 2011–2012)	Media
+La dificultad considera volumen, número de tablas, necesidad de unir fuentes externas y riesgo de fuga de datos. Haz clic en un dataset para abrir su ficha.
+
+Una calendario para todos
+En los datasets con fecha crea una tabla Calendario = CALENDARAUTO(), márcala como tabla de fechas y relaciónala con la columna de fecha del hecho. Las medidas de las fichas dependen de ella.
+
+03 / CATÁLOGO
+Catálogo de datasets
+Filtra por sector o fuente, abre la ficha y revisa el problema de decisión, el enfoque supervisado y no supervisado y el diseño del dashboard.
+
+Buscar dataset o palabra
+Ej.: churn, clima, tiempo, clustering
+Sector
+Todos
+Fuente
+Todas
+7 fichas del catálogo
+
+Olist · Brazilian E-Commerce
+Comercio · Kaggle
+Credit Card Customers (BankChurners)
+Finanzas · Kaggle
+Casos positivos de COVID-19 en Colombia
+Salud · Datos Abiertos Colombia
+Jena Weather Station (Max Planck)
+Medio ambiente · Kaggle
+Saber 11 · Resultados ICFES
+Educación · Datos Abiertos Colombia
+Hurto a personas · Policía Nacional
+Seguridad · Datos Abiertos Colombia
+Seguridad
+Hurto a personas · Policía Nacional
+Datos Abiertos Colombia
+Tiempo: Sí
+Tamaño: Según el año (verificar)
+Dificultad sugerida: Media
+Nombre, fuente y contexto
+Registros de hurto a personas del Grupo de Información de Criminalidad (GICRI-DIJIN), extraídos del sistema SIEDCO, con municipio, fecha del hecho, arma o medio, género, grupo de edad y cantidad. Hay un conjunto por año en el portal; la Policía publica los años recientes en su sitio, ahora en un único archivo a nivel de registro.
+
+datos.gov.co: Hurto a personas 2017 · cwdd-8tiq ↗️
+Policía Nacional: estadística delictiva (años recientes) ↗️
+Problema de decisión
+Cómo distribuir patrullaje y recursos de seguridad entre municipios y temporadas.
+
+Aprendizaje supervisado
+Target: Conteo mensual de hurtos por municipio (o medio empleado en el hecho)
+Tipo de problema: Regresión de conteo (alternativa: clasificación multiclase)
+
+Algoritmos recomendados:
+
+Regresión de Poisson
+Gradient Boosting
+Normaliza por población (tasa por 100 mil habitantes) con una tabla de población DANE.
+
+Aprendizaje no supervisado
+Caso de uso: Perfiles delictivos de municipios y picos atípicos.
+
+Técnica sugerida: K-Means sobre tasa, distribución de medios, edad y género y estacionalidad; Isolation Forest para picos.
+
+Son delitos denunciados, no todos los ocurridos: discute el subregistro y el riesgo de reforzar sesgos al usar el modelo para asignar vigilancia.
+
+Diseño del dashboard (BI y DAX)
+Tres KPIs clave
+
+Total de hurtos y variación anual
+Tasa por 100 mil habitantes
+% de hurtos con arma
+Medidas DAX de ejemplo · ajusta nombres de tabla y columna a tu modelo
+Copiar
+Hurtos = SUM ( Hurto[CANTIDAD] )
+
+Hurtos AA = CALCULATE ( [Hurtos], SAMEPERIODLASTYEAR ( Calendario[Date] ) )
+
+Var % AA = DIVIDE ( [Hurtos] - [Hurtos AA], [Hurtos AA] )
+
+Tasa x 100k = DIVIDE ( [Hurtos], SUM ( Poblacion[Habitantes] ) ) * 100000
+
+% con arma =
+DIVIDE (
+    CALCULATE ( [Hurtos], Hurto[ARMAS_MEDIOS] IN { "ARMA DE FUEGO", "ARMA BLANCA / CORTOPUNZANTE" } ),
+    [Hurtos]
+)
+Visualizaciones recomendadas para un comité directivo
+
+Mapa coroplético por municipio o departamento
+Línea mensual con estacionalidad
+Treemap por departamento
+Barras por medio empleado
+Matriz día de la semana × mes
+Antes de empezar
+Las cifras son preliminares y quedan sujetas a variación; cita siempre la fecha de extracción.
+Verifica las etiquetas exactas de arma o medio y de las demás columnas antes de usar el DAX.
+Para tasas necesitas una tabla de población externa (DANE).
+Bike Sharing (Capital Bikeshare)
+Movilidad · Kaggle
+Descargar catálogo (CSV) ↓
+04 / PRÁCTICA
+Lista de verificación del equipo
+Registra tu dataset y marca cada fase al terminarla. Las marcas se guardan en tu navegador cuando este lo permite.
+
+Dataset elegido por el equipo
+
+Selecciona un dataset
+Tu avance 0 / 7
+
+Reiniciar marcas
+01
+Dataset
+Seleccionar el dataset y conocerlo
+Listo
+Elige uno de los datasets del catálogo, descárgalo y documenta su origen, licencia, número de filas y columnas, tipos de variables y diccionario de datos. Haz una primera exploración (EDA): distribuciones, nulos, duplicados y caracteres especiales en columnas que deberían ser numéricas.
+
+02
+Estrategia
+Definir la estrategia de Machine Learning
+Listo
+Plantea el enfoque analítico según el objetivo de la organización, el negocio o la política pública. Si el objetivo es segmentar y predecir, el flujo debe incluir un preprocesamiento específico para clustering: excluye identificadores y la variable objetivo del entrenamiento y resérvala para evaluar cada clúster.
+
+03
+Técnicas
+Fundamentar y seleccionar las técnicas
+Listo
+Documenta el funcionamiento teórico de los algoritmos. Elige una técnica supervisada y una no supervisada y justifica por qué es la más adecuada según el tipo de variables, el volumen, los outliers, los duplicados, el manejo de nulos y los caracteres especiales.
+
+04
+Pipeline
+Diseñar el flujo de trabajo
+Listo
+Elabora un diagrama del proceso paso a paso: EDA, limpieza (nulos y duplicados), outliers, escalamiento y normalización, selección de hiperparámetros (por ejemplo, el K óptimo) y entrenamiento con evaluación.
+
+05
+Código
+Implementar los modelos
+Listo
+Ejecuta el código que preprocesa los datos y entrena los modelos siguiendo el pipeline. Comenta el código y guárdalo en el repositorio del equipo.
+
+06
+Resultados
+Analizar resultados y métricas
+Listo
+Interpreta gráficas, salidas y métricas. En supervisado: Accuracy, F1-Score y ROC-AUC. En no supervisado: coeficiente de silueta e inercia. Traduce los resultados en conclusiones accionables para la organización o la política pública.
+
+07
+Dashboard
+Desarrollar el dashboard interactivo
+Listo
+Construye una aplicación web con Flask y Bootstrap, o un tablero en Power BI o Looker Studio, que muestre métricas clave y hallazgos para un usuario final. Apóyate en los KPIs, las medidas DAX y las visualizaciones de la ficha del dataset.
+
+05 / REFERENCIAS
+Verificación de datasets y ética de datos
+Los datos reales cambian: los portales renombran columnas y las versiones se actualizan.
+
+Dataset	Comprobado en páginas públicas	Validar al descargar
+Olist	Cantidad de pedidos, período 2016–2018 y licencia comprobados en páginas públicas.	Esquema de las tablas y nombres de columnas.
+Credit Card Customers	Número de filas y columnas, y presencia de dos columnas de Naive Bayes en la versión actual.	Categorías «Unknown» y nombres exactos.
+COVID-19 Colombia	El conjunto existe en el portal con el identificador gt2j-8ykr.	Columnas, volumen y formato de fechas.
+Jena (Kaggle)	Enlace alterno mnassrib: 14 variables cada 10 minutos (serie 2009–2016). Enlace principal tomado de la guía del taller.	Columnas y período de la versión harishedison.
+Saber 11	Identificadores de los períodos listados en la ficha.	Columnas de cada período y volumen.
+Hurto a personas	Identificador cwdd-8tiq (2017) y publicación de años recientes en el sitio de la Policía.	Etiquetas de arma o medio, columnas y año elegido.
+Bike Sharing	Datos 2011–2012 y 17.379 filas en el archivo horario.	Nombres de columnas de la versión elegida.
+Datos sensibles y uso responsable
+Salud, seguridad y finanzas involucran personas. Reporta resultados agregados, no intentes reidentificar a nadie, discute sesgos y subregistro, y no uses los modelos para decidir sobre individuos sin supervisión humana.
+
+Imprimir / PDF
+Licencias: respeta los términos de cada fuente (por ejemplo, Olist se publica bajo CC BY-NC-SA 4.0) y cita el origen de los datos en tu informe.
+
+Taller de ciencia de datos y aprendizaje automático para la toma de decisiones
